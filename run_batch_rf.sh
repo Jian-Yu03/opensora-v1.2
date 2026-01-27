@@ -102,7 +102,7 @@ EOL
 PROMPT_FILE="/u/jian/files/VBench/prompts/prompts_per_dimension/${DIMENSION}.txt"
 
 # Create a single output directory for this batch job
-OUTPUT_DIR="samples/batch_${SCHEDULER_CFG_SCALE}_rf_${DIMENSION}_step${SCHEDULER_NUM_SAMPLING_STEPS}"
+OUTPUT_DIR="samples/rf/batch_${SCHEDULER_CFG_SCALE}_${DIMENSION}_step${SCHEDULER_NUM_SAMPLING_STEPS}"
 mkdir -p "$OUTPUT_DIR"
 
 echo "Python path: $(which python)"

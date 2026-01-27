@@ -1,17 +1,3 @@
-#!/bin/bash
-#SBATCH --job-name=opensora-batch
-#SBATCH --partition=dgx
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=32G
-#SBATCH --gres=gpu:1
-#SBATCH --time=15:00:00
-#SBATCH --output=logs/opensora_%j.out # Use %j for Job ID
-#SBATCH --error=logs/opensora_%j.err
-
-source /scratch/cluster/jian/miniconda3/etc/profile.d/conda.sh
-
-conda activate opensora2
-
 export HF_HOME=/scratch/cluster/jian/huggingface
 export TRANSFORMERS_CACHE=/scratch/cluster/jian/huggingface/transformers
 export HF_DATASETS_CACHE=/scratch/cluster/jian/huggingface/datasets
@@ -46,7 +32,7 @@ TEXT_ENCODER_MAX_LENGTH=300
 
 SCHEDULER_TYPE="rflow-video-overshoot"
 SCHEDULER_USE_TIMESTEP_TRANSFORM=False
-SCHEDULER_NUM_SAMPLING_STEPS=100
+SCHEDULER_NUM_SAMPLING_STEPS=50
 SCHEDULER_CFG_SCALE=7.0
 SCHEDULER_OVERSHOOT_C=2.0
 
@@ -104,7 +90,7 @@ EOL
 PROMPT_FILE="/u/jian/files/VBench/prompts/prompts_per_dimension/${DIMENSION}.txt"
 
 # Create a single output directory for this batch job
-OUTPUT_DIR="samples/batch_${SCHEDULER_CFG_SCALE}_amo_${DIMENSION}_step${SCHEDULER_NUM_SAMPLING_STEPS}"
+OUTPUT_DIR="samples/amo/batch_${SCHEDULER_CFG_SCALE}_${DIMENSION}_step${SCHEDULER_NUM_SAMPLING_STEPS}"
 mkdir -p "$OUTPUT_DIR"
 
 echo "Python path: $(which python)"
